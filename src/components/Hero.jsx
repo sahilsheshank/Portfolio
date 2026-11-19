@@ -54,8 +54,8 @@ const Hero = () => {
                                     Contact Me
                                 </motion.button>
 
-                                <motion.button
-                                    onClick={() => window.open("/Sahil-Sheshank-SDE-resume.pdf", "_blank")}
+                                <motion.a
+                                    href="https://drive.google.com/uc?export=download&id=10AycNE3DVPYuV3--Op1pU6-spo_9M90h"
                                     variants={container(0.3)}
                                     initial="hidden" animate="visible"
                                     whileHover={{ scale: 1.1, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
@@ -65,7 +65,7 @@ const Hero = () => {
                                 >
                                     My Resume
                                     <BsDownload />
-                                </motion.button>
+                                </motion.a>
 
                             </div>
                         </div>
