@@ -3,10 +3,45 @@
 
 <head>
   <meta charset="UTF-8" />
-  <!-- Add this in your <head> -->
-  <link rel="icon" href="https://img.icons8.com/ios-filled/50/000000/code.png" type="image/png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahil Sheshank</title>
+  <title>Sahil Sheshank · Full stack software engineer</title>
+  <meta name="description"
+    content="Sahil Sheshank is a full stack software engineer in Pune building production web apps with React, Next.js, Node.js and GraphQL." />
+  <meta name="theme-color" content="#000000" />
+  <script>
+    // Set the theme before first paint so there is no flash of the wrong theme.
+    // Saved choice wins; otherwise follow the system setting.
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+      } catch (e) { }
+      document.documentElement.dataset.theme = theme;
+      // Colour combination (the dev only palette switcher can override it)
+      document.documentElement.dataset.palette = "amber";
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#FAFAFA" : "#000000");
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sahil Sheshank · Full stack software engineer" />
+  <meta property="og:description"
+    content="Production web apps with React, Next.js, Node.js and GraphQL. Experience, projects and contact." />
+  <meta property="og:url" content="https://portfolio-sahil-sheshank-s-projects.vercel.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sahil Sheshank · Full stack software engineer" />
+  <meta name="twitter:description"
+    content="Production web apps with React, Next.js, Node.js and GraphQL. Experience, projects and contact." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 </head>
 
 <body>

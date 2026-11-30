@@ -1,58 +1,42 @@
-import React from 'react'
-import { ABOUT_TEXT } from '../constants'
-import { motion } from 'framer-motion'
-
-const stats = [
-    { value: "1+", label: "Years Experience" },
-    { value: "10+", label: "Projects Built" },
-    { value: "85%+", label: "Test Coverage" },
-    { value: "40%", label: "Fewer Vulnerabilities" },
-]
+import { GraduationCap } from "@phosphor-icons/react";
+import { ABOUT_TEXT, EDUCATION } from "../constants";
+import { Reveal, SectionHeading, Spotlight } from "./ui";
 
 const About = () => {
-    return (
-        <div className='border-b border-neutral-900 pb-16'>
-            <h1 className='my-20 text-center text-4xl'>
-                About <span className='text-neutral-500'>Me</span>
-            </h1>
+  const paragraphs = ABOUT_TEXT.split("\n\n");
 
-            {/* Stats row */}
-            <motion.div
-                whileInView={{ opacity: 1, y: 0 }}
-                initial={{ opacity: 0, y: 40 }}
-                transition={{ duration: 0.6 }}
-                className="flex flex-wrap justify-center gap-4 mb-14"
-            >
-                {stats.map((stat, i) => (
-                    <motion.div
-                        key={i}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        transition={{ duration: 0.4, delay: i * 0.1 }}
-                        className="bg-neutral-900 border border-neutral-800 hover:border-purple-500/40 transition-colors duration-300 rounded-2xl px-8 py-5 text-center min-w-[130px]"
-                    >
-                        <div className="text-2xl font-bold bg-gradient-to-r from-white to-purple-400 bg-clip-text text-transparent">
-                            {stat.value}
-                        </div>
-                        <div className="text-neutral-500 text-sm mt-1">{stat.label}</div>
-                    </motion.div>
-                ))}
-            </motion.div>
+  return (
+    <section id="about" className="border-t border-white/10 py-16 lg:py-24">
+      <SectionHeading index="01" label="About" title="Engineer first, shipping always." accent="shipping" />
 
-            {/* About text */}
-            <div className='flex items-center justify-center w-full'>
-                <motion.div
-                    whileInView={{ opacity: 1, x: 0 }}
-                    initial={{ opacity: 0, x: 100 }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <p className='my-2 max-w-[45rem] text-lg text-center pb-6 leading-relaxed text-neutral-300'>
-                        {ABOUT_TEXT}
-                    </p>
-                </motion.div>
-            </div>
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-7">
+          {paragraphs.map((p, i) => (
+            <Reveal key={i} delay={i * 0.08} as="p" className="text-lg text-neutral-300">
+              {p}
+            </Reveal>
+          ))}
         </div>
-    )
-}
 
-export default About
+        <Reveal delay={0.1} className="lg:col-span-5">
+          <Spotlight className="motion-card rounded-3xl border border-white/10 bg-ink-800/80 p-2 backdrop-blur-sm hover:border-white/20">
+            <div className="rounded-2xl bg-ink-700/80 p-6">
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl icon-tile text-white ring-1 ring-white/10">
+                <GraduationCap size={24} aria-hidden="true" />
+              </div>
+              <p className="font-mono text-sm text-neutral-500">Education</p>
+              <h3 className="mt-2 text-xl font-semibold text-white">{EDUCATION.degree}</h3>
+              <p className="mt-1 text-neutral-400">{EDUCATION.school}</p>
+              <div className="mt-6 flex flex-wrap gap-2 font-mono text-sm">
+                <span className="rounded-lg bg-ink-500 px-2 py-1 text-neutral-300">{EDUCATION.years}</span>
+                <span className="rounded-lg bg-ink-500 px-2 py-1 text-neutral-300">{EDUCATION.grade}</span>
+              </div>
+            </div>
+          </Spotlight>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
+export default About;

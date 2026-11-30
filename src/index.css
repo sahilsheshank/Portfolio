@@ -1,8 +1,329 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root{
-  font-family:"Inter",sans-serif;
+:root {
+  /* Custom curves: built in CSS easings are too weak */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/*
+ * Palettes. Each one sets the background glows, accent gradient and spotlight
+ * colour as "r, g, b" triplets. The active palette comes from <html data-palette>.
+ */
+:root,
+[data-palette="silver"] {
+  --glow-1: 255, 255, 255;   --glow-a1: 0.07;
+  --glow-2: 212, 212, 216;   --glow-a2: 0.06;
+  --glow-3: 255, 255, 255;   --glow-a3: 0.04;
+  --accent-from: 255, 255, 255;
+  --accent-via: 212, 212, 212;
+  --accent-to: 163, 163, 163;
+  --spot: 255, 255, 255;     --spot-a: 0.07;
+}
+
+[data-palette="emerald"] {
+  --glow-1: 16, 185, 129;    --glow-a1: 0.20;
+  --glow-2: 20, 184, 166;    --glow-a2: 0.14;
+  --glow-3: 52, 211, 153;    --glow-a3: 0.07;
+  --accent-from: 167, 243, 208;
+  --accent-via: 110, 231, 183;
+  --accent-to: 45, 212, 191;
+  --spot: 52, 211, 153;      --spot-a: 0.10;
+}
+
+[data-palette="ocean"] {
+  --glow-1: 37, 99, 235;     --glow-a1: 0.22;
+  --glow-2: 6, 182, 212;     --glow-a2: 0.14;
+  --glow-3: 56, 189, 248;    --glow-a3: 0.07;
+  --accent-from: 186, 230, 253;
+  --accent-via: 125, 211, 252;
+  --accent-to: 34, 211, 238;
+  --spot: 56, 189, 248;      --spot-a: 0.10;
+}
+
+[data-palette="amber"] {
+  --glow-1: 245, 158, 11;    --glow-a1: 0.16;
+  --glow-2: 234, 88, 12;     --glow-a2: 0.12;
+  --glow-3: 251, 191, 36;    --glow-a3: 0.06;
+  --accent-from: 254, 243, 199;
+  --accent-via: 252, 211, 77;
+  --accent-to: 251, 146, 60;
+  --spot: 251, 191, 36;      --spot-a: 0.09;
+}
+
+[data-palette="rose"] {
+  --glow-1: 244, 63, 94;     --glow-a1: 0.16;
+  --glow-2: 249, 115, 22;    --glow-a2: 0.10;
+  --glow-3: 236, 72, 153;    --glow-a3: 0.06;
+  --accent-from: 255, 228, 230;
+  --accent-via: 253, 164, 175;
+  --accent-to: 251, 113, 133;
+  --spot: 251, 113, 133;     --spot-a: 0.09;
+}
+
+/* Two tone: teal to indigo (default) */
+[data-palette="aurora"] {
+  --glow-1: 45, 212, 191;    --glow-a1: 0.16;
+  --glow-2: 99, 102, 241;    --glow-a2: 0.16;
+  --glow-3: 56, 189, 248;    --glow-a3: 0.06;
+  --accent-from: 94, 234, 212;
+  --accent-via: 125, 211, 252;
+  --accent-to: 165, 180, 252;
+  --spot: 94, 234, 212;      --spot-a: 0.09;
+}
+
+/* Two tone: lime to teal */
+[data-palette="lime"] {
+  --glow-1: 163, 230, 53;    --glow-a1: 0.12;
+  --glow-2: 20, 184, 166;    --glow-a2: 0.14;
+  --glow-3: 190, 242, 100;   --glow-a3: 0.05;
+  --accent-from: 217, 249, 157;
+  --accent-via: 190, 242, 100;
+  --accent-to: 94, 234, 212;
+  --spot: 190, 242, 100;     --spot-a: 0.08;
+}
+
+/*
+ * Base neutrals ("r g b", used by Tailwind's white / black / neutral / ink colours).
+ * Dark is the default; light flips text, borders and surfaces.
+ */
+:root,
+[data-theme="dark"] {
+  --c-white: 255 255 255;
+  --c-black: 0 0 0;
+  --n-50: 250 250 250;  --n-100: 245 245 245; --n-200: 229 229 229;
+  --n-300: 212 212 212; --n-400: 163 163 163; --n-500: 115 115 115;
+  --n-600: 82 82 82;    --n-700: 64 64 64;    --n-800: 38 38 38;
+  --n-900: 23 23 23;    --n-950: 10 10 10;
+  --ink-base: 0 0 0;    --ink-900: 19 18 9;   --ink-800: 24 24 24;
+  --ink-700: 31 31 31;  --ink-600: 39 39 39;  --ink-500: 49 49 49;
+  --bg: #000000;
+  --heading-from: #FFFFFF;
+  --heading-to: #9B9B9B;
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --frame-mid: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-white: 10 10 10;
+  --c-black: 255 255 255;
+  --n-50: 10 10 10;     --n-100: 23 23 23;    --n-200: 38 38 38;
+  --n-300: 64 64 64;    --n-400: 82 82 82;    --n-500: 115 115 115;
+  --n-600: 163 163 163; --n-700: 212 212 212; --n-800: 229 229 229;
+  --n-900: 245 245 245; --n-950: 250 250 250;
+  --ink-base: 250 250 250; --ink-900: 244 244 240; --ink-800: 255 255 255;
+  --ink-700: 245 245 245;  --ink-600: 238 238 238; --ink-500: 229 229 229;
+  --bg: #FAFAFA;
+  /* Light theme hero heading: #000000 to #666666 */
+  --heading-from: #000000;
+  --heading-to: #666666;
+  --grid-line: rgba(0, 0, 0, 0.06);
+  --frame-mid: rgba(0, 0, 0, 0.06);
+  color-scheme: light;
+}
+
+/* Light theme accents: deeper shades so gradient text stays readable on white */
+[data-theme="light"]:is(:not([data-palette]), [data-palette="silver"]) {
+  --glow-1: 0, 0, 0;         --glow-a1: 0.05;
+  --glow-2: 64, 64, 64;      --glow-a2: 0.04;
+  --glow-3: 0, 0, 0;         --glow-a3: 0.03;
+  --accent-from: 23, 23, 23;
+  --accent-via: 82, 82, 82;
+  --accent-to: 115, 115, 115;
+  --spot: 0, 0, 0;           --spot-a: 0.04;
+}
+[data-theme="light"][data-palette="emerald"] {
+  --glow-a1: 0.16; --glow-a2: 0.10; --glow-a3: 0.05;
+  --accent-from: 4, 120, 87;
+  --accent-via: 5, 150, 105;
+  --accent-to: 13, 148, 136;
+  --spot-a: 0.08;
+}
+[data-theme="light"][data-palette="ocean"] {
+  --glow-a1: 0.14; --glow-a2: 0.10; --glow-a3: 0.05;
+  --accent-from: 29, 78, 216;
+  --accent-via: 2, 132, 199;
+  --accent-to: 8, 145, 178;
+  --spot-a: 0.08;
+}
+[data-theme="light"][data-palette="amber"] {
+  --glow-a1: 0.16; --glow-a2: 0.10; --glow-a3: 0.05;
+  --accent-from: 180, 83, 9;
+  --accent-via: 217, 119, 6;
+  --accent-to: 234, 88, 12;
+  --spot-a: 0.08;
+}
+[data-theme="light"][data-palette="rose"] {
+  --glow-a1: 0.14; --glow-a2: 0.08; --glow-a3: 0.05;
+  --accent-from: 190, 18, 60;
+  --accent-via: 225, 29, 72;
+  --accent-to: 234, 88, 12;
+  --spot-a: 0.07;
+}
+[data-theme="light"][data-palette="aurora"] {
+  --glow-a1: 0.16; --glow-a2: 0.12; --glow-a3: 0.05;
+  --accent-from: 13, 148, 136;
+  --accent-via: 2, 132, 199;
+  --accent-to: 79, 70, 229;
+  --spot-a: 0.07;
+}
+[data-theme="light"][data-palette="lime"] {
+  --glow-a1: 0.18; --glow-a2: 0.12; --glow-a3: 0.06;
+  --accent-from: 77, 124, 15;
+  --accent-via: 101, 163, 13;
+  --accent-to: 13, 148, 136;
+  --spot-a: 0.07;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    /* No body background: html paints black so the aurora layer can sit behind content */
+    @apply font-sans text-neutral-400 antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  ::selection {
+    @apply bg-white text-black;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-white ring-offset-2 ring-offset-black;
+  }
+}
+
+@layer components {
+  /* Pressable elements: fast press feedback, colour changes on plain ease */
+  .motion-press {
+    transition:
+      transform 150ms var(--ease-out),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      opacity 200ms ease;
+  }
+  .motion-press:active {
+    transform: scale(0.97);
+  }
+
+  /* Cards: lift on hover (mouse devices only), border colour on plain ease */
+  .motion-card {
+    transition:
+      transform 300ms var(--ease-out),
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .motion-card:hover {
+      transform: translate3d(0, -4px, 0);
+    }
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(to right, var(--heading-from), var(--heading-to));
+    @apply bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--accent-from)),
+      rgb(var(--accent-via)),
+      rgb(var(--accent-to))
+    );
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* 1px gradient frame: wrapper gets this plus p-px, child keeps a solid surface */
+  .border-gradient {
+    background-image: linear-gradient(
+      135deg,
+      rgba(var(--accent-via), 0.55),
+      var(--frame-mid) 45%,
+      rgba(var(--accent-to), 0.4)
+    );
+  }
+
+  .icon-tile {
+    background-image: linear-gradient(135deg, rgba(var(--accent-via), 0.28), rgba(var(--accent-to), 0.06));
+  }
+
+  .accent-line {
+    background-image: linear-gradient(to right, rgba(var(--accent-via), 0.6), transparent);
+  }
+  /* Soft fade at the edges of the skills marquee */
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  /* Faint grid behind the hero, fading out from the centre */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+  }
+}
+
+/* Hero name: each letter resolves from a soft blur, 40ms apart */
+.blur-letter {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translate3d(0, 0.12em, 0) scale(0.96);
+  animation: letter-in 0.9s var(--ease-out) forwards;
+  animation-delay: calc(var(--d, 0s) + var(--i, 0) * 40ms);
+}
+@keyframes letter-in {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blur-letter {
+    filter: none;
+    transform: none;
+    animation: letter-fade 0.4s ease forwards;
+  }
+}
+@keyframes letter-fade {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduced motion: keep opacity and colour, remove movement */
+@media (prefers-reduced-motion: reduce) {
+  .motion-press:active,
+  .motion-card:hover {
+    transform: none;
+  }
 }

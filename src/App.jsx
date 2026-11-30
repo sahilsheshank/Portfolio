@@ -1,38 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import './App.css'
-import Experience from './components/Experience'
-import About from './components/About'
-import Technologies from './components/Technologies'
-import Projects from './components/Projects'
-import Contact from './components/Contact'
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Tagline from "./components/Tagline";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+import Footer, { BackToTop } from "./components/Footer";
+import Background from "./components/Background";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div className='overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection-cyan-900'>
-        <div className='fixed top-0 -z-10 h-full w-full'>
-
-          <div className="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
-        </div>
-        <div className='container mx-auto px-8'>
-          <Navbar />
+    <div className="min-h-screen overflow-x-hidden">
+      <Background />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-3 focus:py-2 focus:font-semibold focus:text-black"
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <main id="main">
           <Hero />
           <About />
-          <Technologies />
+          <Tagline />
           <Experience />
           <Projects />
+          <Skills />
           <Contact />
-        </div>
-
+        </main>
+        <Footer />
       </div>
-    </>
-  )
+      <BackToTop />
+    </div>
+  );
 }
 
-export default App
+export default App;
