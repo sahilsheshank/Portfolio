@@ -4,6 +4,7 @@ import { DownloadSimple } from "@phosphor-icons/react";
 import { NAV_LINKS, RESUME_URL } from "../constants";
 import { EASE_OUT } from "./ui";
 import ThemeToggle from "./ThemeToggle";
+import { setScrollLocked } from "../lib/smoothScroll";
 
 const useActiveSection = () => {
   const [active, setActive] = useState("");
@@ -55,6 +56,7 @@ const Navbar = () => {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    setScrollLocked(open);
     const onKey = (e) => {
       if (e.key === "Escape" && open) {
         setInstantClose(true);
@@ -64,6 +66,7 @@ const Navbar = () => {
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      setScrollLocked(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);

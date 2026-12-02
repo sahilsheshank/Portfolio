@@ -1,5 +1,5 @@
 import project2 from "../assets/projects/project2.png";
-import project3 from "../assets/projects/project3.png";
+import socials from "../assets/projects/socials.png";
 import nutrify from "../assets/projects/nutrify.png";
 import project5 from "../assets/projects/project5.png";
 
@@ -142,17 +142,18 @@ export const PROJECTS = [
     technologies: ["Next.js", "TypeScript", "Gemini API", "Clerk", "REST APIs", "Node.js"],
   },
   {
-    title: "Social Media Platform",
+    title: "Socials: Social Media Platform",
     category: "Full stack MERN",
     highlights: [
-      "Posting, following, liking and commenting",
-      "Express and MongoDB REST API with a React frontend",
+      "Instagram style stories that expire after 24 hours, with view tracking",
+      "Private accounts, follow requests and friend of friend suggestions",
+      "JWT auth in httpOnly cookies, rate limiting and 37 automated API tests",
     ],
     github: "https://github.com/sahilsheshank/social-media",
-    image: project3,
+    image: socials,
     description:
-      "Social media platform with user authentication, posting, following, liking and commenting, built on the full MERN stack.",
-    technologies: ["React.js", "MongoDB", "Express.js", "Node.js", "REST API", "Tailwind CSS"],
+      "Full stack social network with posts, comments, likes, stories, private accounts and personalised suggestions. A layered Express 5 API with cursor pagination, image processing and Cloudinary storage, and a responsive React and Tailwind UI with dark mode.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT", "Cloudinary", "Zod"],
   },
   {
     title: "Crypto Currency Tracker",
